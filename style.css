@@ -36,7 +36,7 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(20px, env(safe-area-inset-top)) 20px 52px;
+  padding: max(20px, env(safe-area-inset-top)) 20px 42px;
   text-align: center;
 }
 
@@ -44,7 +44,7 @@ h1, p { margin: 0; }
 img { display: block; }
 
 h1 img {
-  width: min(86vw, 56svh, 600px);
+  width: min(86vw, 54svh, 600px);
   height: auto;
 }
 
@@ -54,10 +54,18 @@ h1 img {
 .skier img {
   position: relative;
   width: auto;
-  height: min(40svh, 92vw, 460px);
-  animation: carve 3.6s ease-in-out infinite;
-  transform-origin: 50% 90%;
+  height: min(38svh, 92vw, 460px);
 }
+/* The carving loop (skier.js) plays over the still, which stays for screen readers */
+.skier canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.skier.moving canvas { display: block; }
+.skier.moving img { opacity: 0; }
 /* The shadow on the snow, under the baguettes */
 .skier::before {
   content: "";
@@ -70,14 +78,7 @@ h1 img {
   background: #85bcec8c;
 }
 
-@keyframes carve {
-  0%, 100% { transform: translate(-2.5%, 0) rotate(-3deg); }
-  25% { transform: translate(0, -2.5%) rotate(0deg); }
-  50% { transform: translate(2.5%, 0) rotate(3deg); }
-  75% { transform: translate(0, -2.5%) rotate(0deg); }
-}
-
-.news { margin-top: 3svh; }
+.news { margin-top: 2.6svh; }
 .soon {
   display: inline-block;
   padding: .12em .6em .16em;
@@ -135,6 +136,5 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skier img { animation: none; }
   #snow { display: none; }
 }

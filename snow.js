@@ -7,7 +7,7 @@
   const flakes = Array.from({ length: 90 }, () => ({
     x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, sway: Math.random() * 6
   }))
-  const puffs = Array.from({ length: 34 }, (_, i) => ({ age: i / 34, seed: Math.random() }))
+  const puffs = Array.from({ length: 34 }, (_, i) => ({ age: i / 34, seed: Math.random(), lean: 1 }))
   let w = 0, h = 0, last = 0, frame = 0
 
   function resize() {
@@ -32,17 +32,19 @@
     c.clearRect(0, 0, w, h)
 
     // Powder: starts at the back of the baguettes, flies up and out, then falls.
+    // It switches sides with the skier, and there's most of it in the middle of a turn.
     const box = skier.getBoundingClientRect(), size = box.height
     c.lineWidth = Math.max(1, size * .005)
     c.strokeStyle = '#c3e3f8'
     c.fillStyle = '#eef8ff'
     for (const p of puffs) {
       p.age += dt * .85
-      if (p.age > 1) { p.age %= 1; p.seed = Math.random() }
-      const f = p.age, power = .35 + p.seed * .65
-      const x = box.left + box.width * (.66 + .2 * p.seed) + size * .42 * f * power
+      if (p.age > 1) { p.age %= 1; p.seed = Math.random(); p.lean = carve.lean }
+      const f = p.age, edge = Math.abs(p.lean), side = Math.sign(p.lean)
+      const power = (.35 + p.seed * .65) * edge
+      const x = box.left + box.width / 2 + side * (box.width * (.16 + .2 * p.seed) * edge + size * .42 * f * power)
       const y = box.bottom - size * (.1 + .16 * p.seed) - size * .55 * power * f * (1 - f)
-      c.globalAlpha = Math.min(1, (1 - f) * 2.5)
+      c.globalAlpha = Math.min(1, (1 - f) * 2.5) * edge
       dot(x, y, size * (.012 + .04 * f * power))
       c.stroke()
     }

@@ -8,6 +8,7 @@ Live: https://baguetterun.com
 
 - `index.html`: the words and the page details used for link previews
 - `style.css`: layout and colours
+- `skier.js`: plays the skier's carving loop from `assets/carve-1.webp` and `carve-2.webp`
 - `snow.js`: falling snow and the powder behind the skier
 - `assets/`: pictures rendered from the game (mountains, logo, skier, icons and the link preview card)
 
