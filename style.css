@@ -5,6 +5,7 @@
 }
 
 :root {
+  color-scheme: only light;
   --navy: #141a35;
   --yellow: #ffdb39;
 }
