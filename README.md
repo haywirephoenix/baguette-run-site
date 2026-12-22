@@ -12,6 +12,8 @@ Live: https://baguetterun.com
 - `snow.js`: falling snow and the powder behind the skier
 - `assets/`: pictures rendered from the game (mountains, logo, skier, icons and the link preview card)
 
+When you change the CSS, a script or the skier pictures, raise every `?v=` number in `index.html`. Browsers keep files for 10 minutes, and without it they can mix the old and new versions.
+
 To see it locally, run this and open http://localhost:8080:
 
 ```sh
