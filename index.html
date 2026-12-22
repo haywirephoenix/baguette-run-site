@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baguette Run · Coming soon</title>
+<meta name="description" content="Your face. Two baguettes. One very confused satnav. Baguette Run is coming soon to iPhone and Android.">
+<meta name="theme-color" content="#1680db">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baguette Run">
+<meta property="og:description" content="Your face. Two baguettes. One very confused satnav. Coming soon to iPhone and Android.">
+<!-- Link previews need full addresses. Change both when the site moves to its own domain. -->
+<meta property="og:url" content="https://haywirephoenix.github.io/baguette-run-site/">
+<meta property="og:image" content="https://haywirephoenix.github.io/baguette-run-site/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Baguette Run logo beside a skier in a colander helmet, on a snowy mountain">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" as="font" type="font/ttf" href="fonts/BarlowCondensed_700Bold_Italic.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<picture class="mountains">
+  <source media="(max-aspect-ratio: 3/4)" srcset="assets/mountains-tall.webp">
+  <img src="assets/mountains-wide.webp" alt="">
+</picture>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <h1><img src="assets/logo.webp" width="1304" height="735" alt="Baguette Run"></h1>
+  <div class="skier" id="skier">
+    <img src="assets/skier.webp" width="1000" height="1053" alt="A shocked skier in a colander helmet, carving downhill on two baguettes">
+  </div>
+  <div class="news">
+    <p class="soon">Coming soon</p>
+    <p class="where">to iPhone and Android</p>
+    <p class="about">Your face. Two baguettes. <span>One very confused satnav.</span></p>
+  </div>
+</main>
+<footer>© 2026 Absolute Scenes Studios</footer>
+<script src="snow.js"></script>
+</body>
+</html>
