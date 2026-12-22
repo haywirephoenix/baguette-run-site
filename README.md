@@ -2,7 +2,7 @@
 
 The coming soon page for Baguette Run. It's plain HTML, CSS and a little JavaScript, with no build step.
 
-Live: https://haywirephoenix.github.io/baguette-run-site/
+Live: https://baguetterun.com
 
 ## Edit it
 
@@ -19,10 +19,9 @@ python -m http.server 8080
 
 GitHub Pages publishes the `main` branch, so a push to `main` goes live within a few minutes.
 
-## Moving to its own domain
+## The domain
 
-1. Set the custom domain under **Settings → Pages** and add the DNS records it asks for.
-2. Change the `og:url` and `og:image` addresses in `index.html`.
+`CNAME` holds the custom domain, so don't delete it. The DNS for baguetterun.com is in Cloudflare: A records for `@` pointing at GitHub Pages, and `www` as a CNAME to `haywirephoenix.github.io`. Keep them on **DNS only**, so GitHub can renew the HTTPS certificate.
 
 ## Credits and rights
 
